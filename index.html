@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>SeaBank Mockup v2</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #F8F8F8; margin: 0; padding: 0; overflow-x: hidden; }
+        .sb-orange { background-color: #FF5A19; }
+        .sb-text-orange { color: #FF5A19; }
+        
+        /* Layar Face ID Full Screen */
+        #faceIdScreen {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: #FFFFFF; z-index: 999; display: flex;
+            flex-direction: column; align-items: center; justify-content: center;
+            transition: opacity 0.6s ease-out, visibility 0.6s;
+        }
+
+        /* Animasi Scan Face ID */
+        .scan-line {
+            width: 80px; height: 80px; border: 3px solid #FF5A19;
+            border-radius: 22px; position: relative; overflow: hidden;
+        }
+        .scan-line::after {
+            content: ""; position: absolute; top: 0; left: 0; width: 100%;
+            height: 2px; background: #FF5A19; box-shadow: 0 0 10px #FF5A19;
+            animation: scanning 1.5s infinite;
+        }
+        @keyframes scanning {
+            0% { top: 0%; } 50% { top: 100%; } 100% { top: 0%; }
+        }
+
+        .ios-shadow { box-shadow: 0 4px 15px rgba(0,0,0,0.06); }
+        .hidden { display: none !important; }
+    </style>
+</head>
+<body class="flex justify-center">
+
+    <div id="faceIdScreen">
+        <h1 class="text-4xl font-extrabold sb-text-orange mb-24 tracking-tighter">SeaBank</h1>
+        <div class="flex flex-col items-center">
+            <div class="scan-line mb-6 flex items-center justify-center">
+                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#FF5A19" stroke-width="1">
+                    <path d="M8 3v3M16 3v3M9 11h.01M15 11h.01M10 16s1.5 1 2 1 2-1 2-1M4 8V6a2 2 0 0 1 2-2h2M4 16v2a2 2 0 0 0 2 2h2M16 4h2a2 2 0 0 1 2 2v2M16 20h2a2 2 0 0 0 2-2v-2"></path>
+                </svg>
+            </div>
+            <p id="statusText" class="text-gray-400 text-sm font-medium">Memindai Wajah...</p>
+        </div>
+        <button onclick="unlockApp()" class="mt-10 text-[10px] text-gray-300">Klik di sini jika macet</button>
+    </div>
+
+    <div id="mainApp" class="hidden w-full max-w-md bg-[#F8F8F8] min-h-screen relative pb-24">
+        
+        <div class="sb-orange px-5 pt-14 pb-28 rounded-b-[45px] relative">
+            <div class="flex justify-between items-center mb-6">
+                <h1 class="text-white text-2xl font-extrabold tracking-tight">SeaBank</h1>
+                <div class="flex gap-4 items-center">
+                    <span class="text-xl">🎧</span>
+                    <span class="text-xl">🔔</span>
+                </div>
+            </div>
+            
+            <div class="absolute left-4 right-4 top-32 bg-white rounded-3xl p-6 ios-shadow">
+                <div class="flex justify-between items-start mb-2">
+                    <div class="flex items-center gap-1">
+                        <span class="text-gray-400 text-xs font-semibold">Saldo Tabungan</span>
+                        <span class="text-gray-300 text-[10px]">👁️</span>
+                    </div>
+                    <button onclick="editSaldo()" class="bg-orange-50 text-[#FF5A19] text-[9px] px-2 py-1 rounded-full font-bold">UBAH SALDO</button>
+                </div>
+                
+                <div class="flex items-start gap-1 mb-6">
+                    <span class="text-gray-900 text-lg font-bold mt-1">Rp</span>
+                    <span id="displaySaldo" class="text-4xl font-extrabold text-gray-900 tracking-tight">12.500.000</span>
+                </div>
+
+                <div class="grid grid-cols-3 gap-4 border-t border-gray-50 pt-5">
+                    <div class="flex flex-col items-center">
+                        <div class="w-10 h-10 bg-orange-50 rounded-full flex items-center justify-center text-xl mb-1">💳</div>
+                        <p class="text-[10px] text-gray-500 font-bold">Bayar/Beli</p>
+                    </div>
+                    <div class="flex flex-col items-center">
+                        <div class="w-10 h-10 bg-orange-50 rounded-full flex items-center justify-center text-xl mb-1">💸</div>
+                        <p class="text-[10px] text-gray-500 font-bold">Transfer</p>
+                    </div>
+                    <div class="flex flex-col items-center">
+                        <div class="w-10 h-10 bg-orange-50 rounded-full flex items-center justify-center text-xl mb-1">➕</div>
+                        <p class="text-[10px] text-gray-500 font-bold">Top Up</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-36 px-6 grid grid-cols-4 gap-y-8 text-center">
+            <div class="flex flex-col items-center">
+                <div class="w-14 h-14 bg-white rounded-2xl flex items-center justify-center ios-shadow text-2xl mb-2">🏦</div>
+                <p class="text-[10px] text-gray-600 font-medium">Virtual A/C</p>
+            </div>
+            <div class="flex flex-col items-center">
+                <div class="w-14 h-14 bg-white rounded-2xl flex items-center justify-center ios-shadow text-2xl mb-2">📱</div>
+                <p class="text-[10px] text-gray-600 font-medium">Pulsa & Data</p>
+            </div>
+            <div class="flex flex-col items-center">
+                <div class="w-14 h-14 bg-white rounded-2xl flex items-center justify-center ios-shadow text-2xl mb-2">⚡</div>
+                <p class="text-[10px] text-gray-600 font-medium">Listrik PLN</p>
+            </div>
+            <div class="flex flex-col items-center">
+                <div class="w-14 h-14 bg-white rounded-2xl flex items-center justify-center ios-shadow text-2xl mb-2">💰</div>
+                <p class="text-[10px] text-gray-600 font-medium">Pinjaman</p>
+            </div>
+        </div>
+
+        <div class="px-5 mt-10">
+            <div class="w-full h-28 bg-gradient-to-br from-orange-500 to-red-500 rounded-2xl p-5 text-white flex justify-between items-center shadow-lg shadow-orange-200">
+                <div>
+                    <p class="text-xs font-bold opacity-90">Promo Bulan Ini</p>
+                    <p class="text-xl font-black italic">Bunga 6% p.a</p>
+                    <button class="mt-2 bg-white text-orange-600 text-[9px] font-bold px-3 py-1 rounded-full uppercase">Cek Detail</button>
+                </div>
+                <div class="text-5xl opacity-30">📈</div>
+            </div>
+        </div>
+
+        <div class="fixed bottom-0 w-full max-w-md bg-white border-t border-gray-100 flex justify-around py-4 ios-shadow">
+            <div class="flex flex-col items-center">
+                <span class="text-2xl sb-text-orange">🏠</span>
+                <p class="text-[9px] sb-text-orange font-extrabold mt-1">Beranda</p>
+            </div>
+            <div class="flex flex-col items-center opacity-20">
+                <span class="text-2xl">📊</span>
+                <p class="text-[9px] font-bold mt-1">Analisis</p>
+            </div>
+            <div class="flex flex-col items-center opacity-20">
+                <span class="text-2xl">💳</span>
+                <p class="text-[9px] font-bold mt-1">Kartu</p>
+            </div>
+            <div class="flex flex-col items-center opacity-20">
+                <span class="text-2xl">👤</span>
+                <p class="text-[9px] font-bold mt-1">Saya</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Simulasi otomatis Face ID saat halaman dibuka
+        window.onload = function() {
+            setTimeout(() => {
+                document.getElementById('statusText').innerText = "Berhasil!";
+                document.getElementById('statusText').classList.add('text-green-500');
+                setTimeout(unlockApp, 800);
+            }, 2000); // Menunggu 2 detik untuk simulasi scanning
+        };
+
+        function unlockApp() {
+            const screen = document.getElementById('faceIdScreen');
+            screen.style.opacity = '0';
+            setTimeout(() => {
+                screen.classList.add('hidden');
+                document.getElementById('mainApp').classList.remove('hidden');
+            }, 600);
+        }
+
+        function editSaldo() {
+            const current = document.getElementById('displaySaldo').innerText.replace(/\./g, '');
+            const val = prompt("Masukkan Nominal Saldo Baru:", current);
+            if (val !== null && !isNaN(val)) {
+                const formatted = new Intl.NumberFormat('id-ID').format(val);
+                document.getElementById('displaySaldo').innerText = formatted;
+            }
+        }
+    </script>
+</body>
+</html>
